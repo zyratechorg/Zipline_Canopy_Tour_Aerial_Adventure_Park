@@ -182,3 +182,16 @@
 [data-theme="dark"] .navbar-toggler i {
   color: #fff !important;
 }
+
+/* Login button: boost visibility in dark mode */
+[data-theme="dark"] .navbar .btn-outline-primary {
+  color: #ffffff !important;
+  border-color: #52b788 !important;
+  background-color: transparent !important;
+}
+
+[data-theme="dark"] .navbar .btn-outline-primary:hover {
+  background-color: #52b788 !important;
+  border-color: #52b788 !important;
+  color: #fff !important;
+}

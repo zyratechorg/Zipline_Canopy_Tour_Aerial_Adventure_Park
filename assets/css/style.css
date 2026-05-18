@@ -50,7 +50,8 @@ body {
   color: var(--zl-body-color);
   line-height: 1.7;
   overflow-x: hidden;
-  padding-top: calc(75px + env(safe-area-inset-top, 0px)); /* offset for fixed navbar */
+  padding-top: calc(75px + env(safe-area-inset-top, 0px));
+  /* offset for fixed navbar */
 }
 
 /* Auth pages have no navbar — reset the offset */
@@ -484,9 +485,11 @@ a:focus {
 }
 
 
-/* Remove Home dropdown icon */
+/* Show dropdown arrow only on Home nav item */
 .navbar-nav .dropdown-toggle::after {
-  display: none !important;
+  display: inline-block !important;
+  margin-left: 0.35em;
+  vertical-align: 0.15em;
 }
 
 /* Navbar Button Hover */
@@ -640,6 +643,52 @@ a:focus {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+}
+
+/* Service page: equal-size stacked filter buttons on mobile */
+@media (max-width: 575.98px) {
+  .btn-group[role="group"] {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 8px;
+  }
+
+  .btn-group[role="group"] .btn {
+    width: 100%;
+    height: 48px;
+    border-radius: var(--zl-border-radius) !important;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* Zipline Tours page: equal-size CTA buttons inside tour cards */
+.card-service-body .btn-primary {
+  min-width: 160px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px !important;
+}
+
+/* Service page: stack filter buttons on mobile */
+@media (max-width: 575.98px) {
+  .btn-group[role="group"] {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 8px;
+  }
+
+  .btn-group[role="group"] .btn {
+    border-radius: var(--zl-border-radius) !important;
+    width: 100%;
+    margin: 0;
+  }
 }
 
 /* Auth Controls Mobile Fix */
